@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZNDOOR</title>
+<meta name="description" content="ZNDOOR 지엔중문 — 우리 집 현관에 중문이 설치된 모습을 미리 보세요.">
+<meta property="og:title" content="ZNDOOR">
+<meta property="og:description" content="ZNDOOR 지엔중문 — 우리 집 현관에 중문이 설치된 모습을 미리 보세요.">
+<style>
+:root{
+  --bg:#faf8f5; --surface:#ffffff; --warm:#f1ece4; --warm2:#e7dfd2;
+  --ink:#2b2b2e; --muted:#76716a; --line:#e3ddd2; --bronze:#a67c52; --bronze-dark:#8a6540;
+  --radius:16px; --shadow:0 10px 30px rgba(60,48,32,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brandbar{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:17px}
+.brand span{font-weight:500;letter-spacing:.02em;color:var(--muted);font-size:14px;margin-left:6px}
+.brand b{color:var(--bronze)}
+.call{font-size:13px;font-weight:700;color:var(--bronze-dark);border:1px solid var(--warm2);background:var(--surface);padding:7px 12px;border-radius:999px}
+.hero{padding:44px 0 8px;text-align:center}
+.hero .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--bronze);font-weight:700}
+.hero h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:12px 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto}
+section{padding:34px 0 6px}
+.step{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.step .no{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--bronze)}
+.step h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.step-desc{color:var(--muted);font-size:14px;margin-bottom:16px}
+.combo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.combo-grid{grid-template-columns:repeat(3,1fr)}}
+.combo{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:left;transition:border-color .15s,box-shadow .15s;width:100%}
+.combo:hover{border-color:var(--warm2)}
+.combo.selected{border-color:var(--bronze);box-shadow:var(--shadow)}
+.combo .swatches{display:flex;gap:6px;margin-bottom:12px}
+.swatch{width:30px;height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.08)}
+.swatch.glass{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.25))}
+.combo .frame{font-weight:800;font-size:15px}
+.combo .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.combo .pick{margin-top:10px;font-size:12px;font-weight:700;color:var(--bronze-dark)}
+.blog-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:14px}
+.camera-zone{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+.camera-zone p{color:var(--muted);font-size:14px;margin-bottom:18px}
+#photoPreview{display:none;width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-bottom:16px;background:var(--warm)}
+.camera-btn{display:block;width:min(420px,100%);margin:0 auto;background:var(--bronze);color:#fff;border:none;font-size:18px;font-weight:800;padding:18px 24px;border-radius:16px;letter-spacing:.06em}
+.camera-btn:active{background:var(--bronze-dark)}
+#photoName{margin-top:12px;font-size:13px;color:var(--muted)}
+.group{margin-bottom:20px}
+.group h3{font-size:14px;font-weight:800;margin-bottom:10px}
+.group h3 span{color:var(--bronze);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.chip .dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.chip.selected{border-color:var(--bronze);background:#f7f0e6;color:var(--bronze-dark)}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 20px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+.field input[type=text],.field input[type=tel],.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:74px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--bronze)}
+.spec{background:var(--warm);border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.spec b{color:var(--bronze-dark)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:18px}
+.consent input{width:19px;height:19px;margin-top:1px;accent-color:var(--bronze);flex:none}
+.submit-btn{display:block;width:100%;background:var(--ink);color:#fff;border:none;font-size:17px;font-weight:800;padding:17px;border-radius:14px}
+.submit-btn:disabled{opacity:.45;cursor:default}
+.notice{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.notice a{font-weight:800;color:var(--bronze-dark)}
+#msg{display:none;margin-top:16px;border-radius:12px;padding:14px 16px;font-size:14px;font-weight:600}
+#msg.error{display:block;background:#fdf0ec;color:#a03d21;border:1px solid #f3d2c6}
+#msg.ok{display:block;background:#eef6ee;color:#2e6b34;border:1px solid #cfe4cf}
+#resultSection{display:none}
+.loading-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 20px;text-align:center;box-shadow:var(--shadow)}
+.spinner{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:5px solid var(--warm2);border-top-color:var(--bronze);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-card .loading-text{font-size:17px;font-weight:800}
+.loading-card .loading-sub{color:var(--muted);font-size:13px;margin-top:6px}
+.gallery{margin-top:22px;text-align:left}
+.gallery h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.gallery p{color:var(--muted);font-size:13px;margin-bottom:14px}
+#resultImg{width:100%;border-radius:16px;display:none;box-shadow:var(--shadow)}
+.save-btn{display:none;width:100%;margin-top:16px;background:var(--bronze);color:#fff;border:none;font-size:16px;font-weight:800;padding:16px;border-radius:14px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;text-align:center}
+footer .brand{font-size:15px}
+footer p{color:var(--muted);font-size:13px;margin-top:10px}
+footer a{font-weight:700;color:var(--bronze-dark)}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap brandbar">
+    <a class="brand" href="#top" data-home>ZND<b>O</b>OR<span>| 지엔중문</span></a>
+    <a class="call" href="tel:01049449007">010-4944-9007</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">ZNDOOR</div>
+    <h1>우리 집 현관에<br>중문이 설치된 모습, 미리 보세요</h1>
+    <p>현관 사진을 찍고 프레임·색상·유리를 고르면, 실제 설치한 것 같은 실사 사진으로 만들어 드립니다.</p>
+  </div>
+
+  <section id="resultSection">
+    <div class="step"><span class="no">RESULT</span><h2>완성 사진</h2></div>
+    <p class="step-desc" id="resultDesc">접수가 완료됐어요.</p>
+    <div class="loading-card" id="loadingCard">
+      <div class="spinner" id="spinner"></div>
+      <div class="loading-text" id="loadingText">로딩중입니다</div>
+      <div class="loading-sub" id="loadingSub">완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.</div>
+      <div class="gallery" id="gallery">
+        <h3>인기 조합 구경하기</h3>
+        <p>많이 선택하는 프레임·색상·유리 조합이에요.</p>
+        <div class="combo-grid" id="galleryGrid"></div>
+        <a class="blog-btn" href="https://blog.naver.com/zndoor" target="_blank" rel="noopener">실제 시공사례 보러 가기</a>
+      </div>
+    </div>
+    <img id="resultImg" alt="완성된 중문 실사 사진">
+    <button class="save-btn" id="saveBtn" type="button">완성 사진 저장하기</button>
+    <p class="notice">상담 문의 <a href="tel:01049449007">010-4944-9007</a></p>
+  </section>
+
+  <section>
+    <div class="step"><span class="no">01</span><h2>인기 조합</h2></div>
+    <p class="step-desc">마음에 드는 조합을 누르면 아래 접수 폼에 그대로 반영돼요.</p>
+    <div class="combo-grid" id="comboGrid"></div>
+    <a class="blog-btn" href="https://blog.naver.com/zndoor" target="_blank" rel="noopener">실제 시공사례 보러 가기</a>
+  </section>
+
+  <section>
+    <div class="step"><span class="no">02</span><h2>현관 사진</h2></div>
+    <p class="step-desc">현관 입구가 가운데 오게 정면에서 찍어 주세요. 크기는 자동으로 맞춰 드립니다.</p>
+    <div class="camera-zone">
+      <img id="photoPreview" alt="촬영한 현관 사진">
+      <p id="cameraHint">버튼을 누르면 카메라가 바로 열립니다.</p>
+      <button class="camera-btn" id="cameraBtn" type="button">카메라</button>
+      <div id="photoName"></div>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="no">03</span><h2>프레임 · 색상 · 유리</h2></div>
+    <p class="step-desc">원하는 조합을 골라 주세요.</p>
+    <div class="group"><h3>프레임 <span id="frameSel"></span></h3><div class="chips" id="frameChips"></div></div>
+    <div class="group"><h3>색상 <span id="colorSel"></span></h3><div class="chips" id="colorChips"></div></div>
+    <div class="group"><h3>유리 <span id="glassSel"></span></h3><div class="chips" id="glassChips"></div></div>
+  </section>
+
+  <section>
+    <div class="step"><span class="no">04</span><h2>접수</h2></div>
+    <p class="step-desc">이름과 연락처를 남겨 주시면 완성 사진과 함께 상담을 도와드립니다.</p>
+    <div class="form-card">
+      <div class="spec" id="specBox"></div>
+      <div class="field"><label for="nameInput">이름</label><input type="text" id="nameInput" autocomplete="name" placeholder="홍길동"></div>
+      <div class="field"><label for="phoneInput">전화번호</label><input type="tel" id="phoneInput" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      <div class="field"><label for="memoInput">메모 (선택)</label><textarea id="memoInput" placeholder="궁금한 점을 적어 주세요"></textarea></div>
+      <label class="consent"><input type="checkbox" id="consentInput"><span>완성 사진 제작과 상담을 위해 이름·전화번호·현관 사진을 수집·이용하는 데 동의합니다.</span></label>
+      <button class="submit-btn" id="submitBtn" type="button">실사 사진 접수하기</button>
+      <div id="msg"></div>
+      <p class="notice">무료 실사 합성은 전화번호당 2회까지예요.<br>직접 문의 <a href="tel:01049449007">010-4944-9007</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" data-home>ZND<b>O</b>OR<span>| 지엔중문</span></a>
+    <p>현장실측 · 주문제작 · 중문시공 · AS까지 원스톱 중문전문업체<br>
+    상담 <a href="tel:01049449007">010-4944-9007</a> · <a href="https://blog.naver.com/zndoor" target="_blank" rel="noopener">시공사례 블로그</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var BASE_URL = "https://script.google.com/macros/s/AKfycbz6TBuiGjvXerKYwobMapEf2lhUwatFHc2W-GP9dqoR7glq2ksrRRUrQveX9zWsTEiQ/exec";
+
+var FRAMES = ["원슬라이딩","프렌치도어","3연동중문","프리미엄3연동","스윙도어","블랑도어","ㄱ자중문"];
+var COLORS = [
+  {name:"화이트",hex:"#f7f7f5"},{name:"밀크화이트",hex:"#f3efe6"},{name:"블랙",hex:"#26262a"},
+  {name:"샴페인골드",hex:"#c9a86a"},{name:"베르겐오크",hex:"#b08d63"},{name:"발렌무디크림",hex:"#e8dcc8"},
+  {name:"포그그레이",hex:"#a8a9a4"},{name:"머쉬룸",hex:"#b7a894"},{name:"웜그레이",hex:"#9a938a"},
+  {name:"웜베이지",hex:"#d3c0a5"}
+];
+var GLASSES = [
+  {name:"모루강화유리",hex:"#e9e6dd"},{name:"투명강화유리",hex:"#dfe9ec"},{name:"브론즈강화유리",hex:"#8a6a4e"},
+  {name:"브론즈샤틴강화유리",hex:"#a98a6d"},{name:"샤틴유리",hex:"#eef0ee"},{name:"패브릭유리",hex:"#e5ddcf"},
+  {name:"아쿠아유리",hex:"#bcd8d2"}
+];
+var COMBOS = [
+  {frame:"3연동중문",color:"샴페인골드",glass:"브론즈샤틴강화유리"},
+  {frame:"원슬라이딩",color:"밀크화이트",glass:"모루강화유리"},
+  {frame:"프리미엄3연동",color:"블랙",glass:"투명강화유리"},
+  {frame:"스윙도어",color:"화이트",glass:"샤틴유리"},
+  {frame:"블랑도어",color:"발렌무디크림",glass:"패브릭유리"},
+  {frame:"프렌치도어",color:"베르겐오크",glass:"아쿠아유리"}
+];
+
+var state = {frame:COMBOS[0].frame,color:COMBOS[0].color,glass:COMBOS[0].glass,photoFile:null,token:null,pollTimer:null,resultDataUrl:null};
+
+function $(id){return document.getElementById(id);}
+function colorHex(name){for(var i=0;i<COLORS.length;i++)if(COLORS[i].name===name)return COLORS[i].hex;return "#ddd";}
+function glassHex(name){for(var i=0;i<GLASSES.length;i++)if(GLASSES[i].name===name)return GLASSES[i].hex;return "#eee";}
+
+function comboCard(combo,idx,interactive){
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="combo";btn.dataset.idx=idx;
+  btn.innerHTML='<div class="swatches"><span class="swatch" style="background:'+colorHex(combo.color)+'"></span>'+
+    '<span class="swatch glass" style="background-color:'+glassHex(combo.glass)+'"></span></div>'+
+    '<div class="frame">'+combo.frame+'</div>'+
+    '<div class="meta">'+combo.color+' · '+combo.glass+'</div>'+
+    (interactive?'<div class="pick">이 조합으로 접수하기</div>':"");
+  if(interactive){
+    btn.addEventListener("click",function(){selectCombo(idx,true);});
+  }
+  return btn;
+}
+function renderCombos(){
+  var grid=$("comboGrid");grid.innerHTML="";
+  COMBOS.forEach(function(c,i){grid.appendChild(comboCard(c,i,true));});
+  var g=$("galleryGrid");g.innerHTML="";
+  COMBOS.forEach(function(c,i){g.appendChild(comboCard(c,i,false));});
+  markSelectedCombo();
+}
+function markSelectedCombo(){
+  var cards=$("comboGrid").children;
+  for(var i=0;i<cards.length;i++){
+    var c=COMBOS[i];
+    var on=(c.frame===state.frame&&c.color===state.color&&c.glass===state.glass);
+    cards[i].classList.toggle("selected",on);
+  }
+}
+function selectCombo(idx,scroll){
+  var c=COMBOS[idx];
+  state.frame=c.frame;state.color=c.color;state.glass=c.glass;
+  renderChips();markSelectedCombo();renderSpec();
+  if(scroll){document.querySelectorAll("section")[3].scrollIntoView({behavior:"smooth"});}
+}
+
+function chip(label,hex,selected,onClick){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip"+(selected?" selected":"");
+  b.innerHTML=(hex?'<span class="dot" style="background:'+hex+'"></span>':"")+label;
+  b.addEventListener("click",onClick);
+  return b;
+}
+function renderChips(){
+  var f=$("frameChips");f.innerHTML="";
+  FRAMES.forEach(function(name){
+    f.appendChild(chip(name,null,state.frame===name,function(){state.frame=name;renderChips();markSelectedCombo();renderSpec();}));
+  });
+  var c=$("colorChips");c.innerHTML="";
+  COLORS.forEach(function(col){
+    c.appendChild(chip(col.name,col.hex,state.color===col.name,function(){state.color=col.name;renderChips();markSelectedCombo();renderSpec();}));
+  });
+  var g=$("glassChips");g.innerHTML="";
+  GLASSES.forEach(function(gl){
+    g.appendChild(chip(gl.name,gl.hex,state.glass===gl.name,function(){state.glass=gl.name;renderChips();markSelectedCombo();renderSpec();}));
+  });
+  $("frameSel").textContent="· "+state.frame;
+  $("colorSel").textContent="· "+state.color;
+  $("glassSel").textContent="· "+state.glass;
+}
+function renderSpec(){
+  $("specBox").innerHTML="선택한 조합&nbsp; <b>"+state.frame+"</b> · <b>"+state.color+"</b> · <b>"+state.glass+"</b>";
+}
+
+document.querySelectorAll("[data-home]").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
+});
+
+$("cameraBtn").addEventListener("click",function(){$("photoInput").click();});
+$("photoInput").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file)return;
+  state.photoFile=file;
+  var url=URL.createObjectURL(file);
+  var img=$("photoPreview");
+  img.src=url;img.style.display="block";
+  $("cameraHint").textContent="사진이 준비됐어요. 다시 찍으려면 아래 버튼을 눌러 주세요.";
+  $("cameraBtn").textContent="카메라 다시 찍기";
+  $("photoName").textContent=file.name||"촬영한 사진";
+});
+
+function showMsg(text,kind){
+  var m=$("msg");m.textContent=text;m.className=kind;
+}
+function clearMsg(){var m=$("msg");m.textContent="";m.className="";m.style.display="none";}
+
+function fileToResizedBase64(file){
+  return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){
+    return createImageBitmap(file);
+  }).then(function(bitmap){
+    var maxSide=1280;
+    var scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+    var w=Math.max(1,Math.round(bitmap.width*scale));
+    var h=Math.max(1,Math.round(bitmap.height*scale));
+    var canvas=document.createElement("canvas");
+    canvas.width=w;canvas.height=h;
+    canvas.getContext("2d").drawImage(bitmap,0,0,w,h);
+    if(bitmap.close)bitmap.close();
+    return canvas.toDataURL("image/jpeg",0.85).split(",")[1];
+  });
+}
+
+$("submitBtn").addEventListener("click",function(){
+  clearMsg();
+  var name=$("nameInput").value.trim();
+  var phone=$("phoneInput").value.trim();
+  var memo=$("memoInput").value.trim();
+  var consent=$("consentInput").checked;
+  if(!state.photoFile){showMsg("먼저 카메라로 현관 사진을 찍어 주세요.","error");return;}
+  if(!name){showMsg("이름을 입력해 주세요.","error");return;}
+  if(phone.replace(/[^0-9]/g,"").length<10){showMsg("전화번호를 정확히 입력해 주세요.","error");return;}
+  if(!consent){showMsg("개인정보 수집·이용 동의에 체크해 주세요.","error");return;}
+  var btn=$("submitBtn");
+  btn.disabled=true;btn.textContent="접수 중입니다…";
+  fileToResizedBase64(state.photoFile).then(function(imageBase64){
+    return fetch(BASE_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({name:name,phone:phone,frame:state.frame,color:state.color,glass:state.glass,memo:memo,consent:true,imageBase64:imageBase64})
+    });
+  }).then(function(res){return res.json();}).then(function(data){
+    btn.disabled=false;btn.textContent="실사 사진 접수하기";
+    if(data&&data.ok&&data.token){
+      state.token=data.token;
+      history.replaceState(null,"","#token="+encodeURIComponent(data.token));
+      startWaiting();
+    }else if(data&&data.error==="phone_limit_reached"){
+      showMsg(data.message||"무료 실사 합성은 전화번호당 2회까지예요. 상담은 010-4944-9007로 문의해주세요.","error");
+    }else{
+      showMsg((data&&data.message)||"접수 중 문제가 생겼어요. 010-4944-9007로 문의해주세요.","error");
+    }
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="실사 사진 접수하기";
+    showMsg("접수 중 문제가 생겼어요. 잠시 후 다시 시도하시거나 010-4944-9007로 문의해주세요.","error");
+  });
+});
+
+function startWaiting(){
+  $("resultSection").style.display="block";
+  $("loadingCard").style.display="block";
+  $("spinner").style.display="block";
+  $("loadingText").textContent="로딩중입니다";
+  $("loadingSub").textContent="완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.";
+  $("gallery").style.display="block";
+  $("resultImg").style.display="none";
+  $("saveBtn").style.display="none";
+  $("resultDesc").textContent="접수가 완료됐어요. "+state.frame+" · "+state.color+" · "+state.glass;
+  $("resultSection").scrollIntoView({behavior:"smooth"});
+  pollStatus();
+  if(state.pollTimer)clearInterval(state.pollTimer);
+  state.pollTimer=setInterval(pollStatus,20000);
+}
+function stopPolling(){
+  if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null;}
+}
+function pollStatus(){
+  if(!state.token)return;
+  fetch(BASE_URL+"?action=status&token="+encodeURIComponent(state.token))
+    .then(function(res){return res.json();})
+    .then(function(data){
+      if(!data||!data.ok)return;
+      if(data.frame)state.frame=data.frame;
+      if(data.color)state.color=data.color;
+      if(data.glass)state.glass=data.glass;
+      if(data.status==="done"&&data.resultUrl){
+        stopPolling();
+        showResult(data.resultUrl);
+      }else if(data.status==="failed"){
+        stopPolling();
+        $("spinner").style.display="none";
+        $("loadingText").textContent="완성하지 못했어요";
+        $("loadingSub").textContent="사진을 다시 찍어 접수하시거나 010-4944-9007로 문의해주세요.";
+        $("gallery").style.display="none";
+      }
+    }).catch(function(){/* 다음 폴링에서 재시도 */});
+}
+
+function drawWatermark(img){
+  var canvas=document.createElement("canvas");
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  var ctx=canvas.getContext("2d");
+  ctx.drawImage(img,0,0);
+  var wmW=canvas.width*0.135;
+  var titleSize=wmW*0.24;
+  ctx.textAlign="right";
+  ctx.fillStyle="rgba(90,90,90,0.55)";
+  ctx.font="700 "+titleSize+"px Georgia,'Times New Roman',serif";
+  var x=canvas.width*0.96;
+  var y=canvas.height*0.60;
+  ctx.fillText("ZNDOOR",x,y);
+  ctx.font="400 "+(titleSize*0.52)+"px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  ctx.fillText("지엔중문",x,y+titleSize*0.72);
+  return canvas.toDataURL("image/jpeg",0.92);
+}
+function showResult(resultUrl){
+  var img=new Image();
+  img.onload=function(){
+    var finalUrl;
+    try{finalUrl=drawWatermark(img);}catch(e){finalUrl=resultUrl;}
+    state.resultDataUrl=finalUrl;
+    var view=$("resultImg");
+    view.src=finalUrl;view.style.display="block";
+    $("loadingCard").style.display="none";
+    $("saveBtn").style.display="block";
+    $("resultDesc").textContent="완성됐어요. "+state.frame+" · "+state.color+" · "+state.glass;
+    $("resultSection").scrollIntoView({behavior:"smooth"});
+  };
+  img.onerror=function(){
+    $("spinner").style.display="none";
+    $("loadingText").textContent="사진을 불러오지 못했어요";
+    $("loadingSub").textContent="잠시 후 이 페이지를 다시 열어 주세요. 문의 010-4944-9007";
+  };
+  img.src=resultUrl;
+}
+$("saveBtn").addEventListener("click",function(){
+  if(!state.resultDataUrl)return;
+  var a=document.createElement("a");
+  a.href=state.resultDataUrl;
+  a.download="ZNDOOR-완성사진.jpg";
+  document.body.appendChild(a);a.click();a.remove();
+});
+
+renderCombos();
+renderChips();
+renderSpec();
+
+(function initFromHash(){
+  var m=location.hash.match(/token=([^&]+)/);
+  if(m){
+    state.token=decodeURIComponent(m[1]);
+    startWaiting();
+  }
+})();
+</script>
+</body>
+</html>
