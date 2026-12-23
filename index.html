@@ -143,8 +143,8 @@ footer a{font-weight:700;color:var(--bronze-dark)}
   <section id="frameSection">
     <div class="step"><span class="no">02</span><h2>프레임 · 색상 · 유리</h2></div>
     <p class="step-desc">원하는 조합을 골라 주세요.</p>
+    <p id="frameDesc" style="font-size:13px;color:#8a6d3b;margin:6px 0 10px;line-height:1.5"></p>
     <div class="group"><h3>프레임 <span id="frameSel"></span></h3><div class="chips" id="frameChips"></div></div>
-    <p id="frameDesc" style="background:#f5f1ea;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:#444"></p>
     <div class="group"><h3>색상 <span id="colorSel"></span></h3><div class="chips" id="colorChips"></div></div>
     <div class="group"><h3>유리 <span id="glassSel"></span></h3><div class="chips" id="glassChips"></div></div>
   </section>
@@ -256,13 +256,13 @@ function chip(label,hex,selected,onClick){
 }
 
 var FRAME_DESC={
-"원슬라이딩":"문 한 짝이 옆으로 미끄러져 열리는 방식이에요. 좁은 현관에서도 문 여는 공간을 차지하지 않아요.",
-"프렌치도어":"양쪽으로 여닫는 양개도어예요. 아치형 디자인과 잘 어울리고 현관이 넓어 보여요.",
-"3연동중문":"문 세 짝이 함께 연동돼 한쪽으로 모이는 방식이에요. 입구가 넓게 열려 가장 많이 선택해요.",
-"프리미엄3연동":"3연동에 아노다이징 마감으로 내구성과 고급감을 높인 프리미엄 라인이에요.",
-"스윙도어":"앞뒤 양쪽으로 밀고 당겨 여는 방식이에요. 손잡이를 잡고 가볍게 밀면 열려요.",
-"블랑도어":"패브릭 유리와 아치 디자인이 특징인 양개도어예요. 부드럽고 따뜻한 분위기를 만들어요.",
-"ㄱ자중문":"현관 구조에 맞춰 ㄱ자로 꺾어 설치하는 맞춤 중문이에요. 파티션처럼 공간을 나눠줘요."
+"원슬라이딩":"현관이 좁은 집에 좋아요. 문이 옆으로 미끄러져 열려 공간을 차지하지 않아요.",
+"프렌치도어":"현관이 넓은 집에 어울려요. 양쪽으로 열리는 문이라 고급스럽고 넓어 보여요.",
+"3연동중문":"입구를 넓게 쓰고 싶은 집에 좋아요. 세 짝이 한쪽으로 모여 가장 많이 선택해요.",
+"프리미엄3연동":"오래 튼튼하게 쓰고 싶은 집에 좋아요. 고급 마감으로 내구성이 좋아요.",
+"스윙도어":"양손 가득 짐 들고 드나드는 집에 좋아요. 앞뒤로 밀고 당겨 쉽게 열려요.",
+"블랑도어":"따뜻하고 부드러운 분위기를 원하는 집에 어울려요. 아치 디자인에 패브릭 유리가 예뻐요.",
+"ㄱ자중문":"현관 구조가 특이한 집에 좋아요. ㄱ자로 꺾어 맞춤 설치해 공간을 나눠줘요."
 };
 function renderFrameDesc(){$("frameDesc").textContent=state.frame+" — "+(FRAME_DESC[state.frame]||"");}
 function renderChips(){
