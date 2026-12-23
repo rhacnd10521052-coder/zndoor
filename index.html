@@ -115,7 +115,7 @@ footer a{font-weight:700;color:var(--bronze-dark)}
     <div class="loading-card" id="loadingCard">
       <div class="spinner" id="spinner"></div>
       <div class="loading-text" id="loadingText">로딩중입니다</div>
-      <div class="loading-sub" id="loadingSub">완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.</div>
+      <div class="loading-sub" id="loadingSub">1분에서 3분 정도 걸려요. 완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.</div>
       <div class="gallery" id="gallery">
         <h3>인기 조합 구경하기</h3>
         <p>많이 선택하는 프레임·색상·유리 조합이에요.</p>
@@ -367,7 +367,7 @@ function startWaiting(){
   $("loadingCard").style.display="block";
   $("spinner").style.display="block";
   $("loadingText").textContent="로딩중입니다";
-  $("loadingSub").textContent="완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.";
+  $("loadingSub").textContent="1분에서 3분 정도 걸려요. 완성되면 이 화면에 바로 나타나요. 기다리는 동안 아래를 구경해 보세요.";
   $("gallery").style.display="block";
   $("resultImg").style.display="none";
   $("saveBtn").style.display="none";
