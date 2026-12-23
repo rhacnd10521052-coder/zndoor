@@ -155,7 +155,7 @@ body{background:linear-gradient(180deg,#faf8f5,#faf8f5)!important}.card,section{
     <div class="group"><h3>프레임 <span id="frameSel"></span></h3><div class="chips" id="frameChips"></div></div>
     <div class="group"><h3>색상 <span id="colorSel"></span></h3><div class="chips" id="colorChips"></div></div>
     <div class="group"><h3>유리 <span id="glassSel"></span></h3><div class="chips" id="glassChips"></div></div>
-    <a class="blog-btn" id="comboBlogBtn" href="#" target="_blank" rel="noopener">블로그에서 이 조합 시공사례 보기</a>
+    <a class="blog-btn" id="comboBlogBtn" href="#" target="_blank" rel="noopener">시공 사진 보러가기</a>
   </section>
 
   <section id="formSection">
@@ -285,7 +285,7 @@ function renderChips(){
   $("glassSel").textContent="· "+state.glass;
 }
 function renderSpec(){renderFrameDesc();
-  var cb=$("comboBlogBtn");if(cb){cb.href="https://m.blog.naver.com/zndoor";cb.textContent="시공 사진 보러가기";};cb.href="https://m.blog.naver.com/PostList.naver?blogId=zndoor&categoryNo="+(CAT[state.frame]||0);cb.textContent="블로그에서 "+state.frame+" 시공사례 보기";}
+  var cb=$("comboBlogBtn");if(cb){cb.href="https://m.blog.naver.com/zndoor";cb.textContent="시공 사진 보러가기";}
   $("specBox").innerHTML="선택한 조합&nbsp; <b>"+state.frame+"</b> · <b>"+state.color+"</b> · <b>"+state.glass+"</b>";
 }
 
