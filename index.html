@@ -45,7 +45,7 @@ section{padding:34px 0 6px}
 .combo .frame{font-weight:800;font-size:15px}
 .combo .meta{color:var(--muted);font-size:13px;margin-top:2px}
 .combo .pick{margin-top:10px;font-size:12px;font-weight:700;color:var(--bronze-dark)}
-.blog-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:14px}
+.blog-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:700;font-size:15px;padding:15px;border-radius:14px}
 .camera-zone{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
 .camera-zone p{color:var(--muted);font-size:14px;margin-bottom:18px}
 #photoPreview{display:none;width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-bottom:16px;background:var(--warm)}
@@ -69,7 +69,7 @@ section{padding:34px 0 6px}
 .spec b{color:var(--bronze-dark)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:18px}
 .consent input{width:19px;height:19px;margin-top:1px;accent-color:var(--bronze);flex:none}
-.submit-btn{display:block;width:100%;background:var(--ink);color:#fff;border:none;font-size:17px;font-weight:800;padding:17px;border-radius:14px}
+.submit-btn{display:block;width:100%;background:linear-gradient(135deg,#d4af37,#b8860b);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);border:none;font-size:17px;font-weight:800;padding:17px;border-radius:14px}
 .submit-btn:disabled{opacity:.45;cursor:default}
 .notice{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
 .notice a{font-weight:800;color:var(--bronze-dark)}
@@ -168,6 +168,7 @@ footer a{font-weight:700;color:var(--bronze-dark)}
     <div class="step"><span class="no">04</span><h2>인기 조합</h2></div>
     <p class="step-desc">마음에 드는 조합을 누르면 아래 접수 폼에 그대로 반영돼요.</p>
     <div class="combo-grid" id="comboGrid"></div>
+    <a class="blog-btn" id="comboBlogBtn" href="#" target="_blank" rel="noopener">블로그에서 이 조합 시공사례 보기</a>
     <a class="blog-btn" href="https://blog.naver.com/zndoor" target="_blank" rel="noopener">실제 시공사례 보러 가기</a>
   </section>
 </main>
@@ -282,6 +283,7 @@ function renderChips(){
   $("glassSel").textContent="· "+state.glass;
 }
 function renderSpec(){renderFrameDesc();
+  var cb=$("comboBlogBtn");if(cb){cb.href="https://m.blog.naver.com/PostSearchList.naver?blogId=zndoor&SearchText="+encodeURIComponent(state.frame+" "+state.color+" "+state.glass.replace("강화유리","").replace("유리",""));cb.textContent="블로그에서 "+state.frame+" · "+state.color+" 시공사례 보기";}
   $("specBox").innerHTML="선택한 조합&nbsp; <b>"+state.frame+"</b> · <b>"+state.color+"</b> · <b>"+state.glass+"</b>";
 }
 
