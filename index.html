@@ -155,6 +155,7 @@ body{background:linear-gradient(180deg,#faf8f5,#faf8f5)!important}.card,section{
     <div class="group"><h3>프레임 <span id="frameSel"></span></h3><div class="chips" id="frameChips"></div></div>
     <div class="group"><h3>색상 <span id="colorSel"></span></h3><div class="chips" id="colorChips"></div></div>
     <div class="group"><h3>유리 <span id="glassSel"></span></h3><div class="chips" id="glassChips"></div></div>
+    <a class="blog-btn" id="comboBlogBtn" href="#" target="_blank" rel="noopener">블로그에서 이 조합 시공사례 보기</a>
   </section>
 
   <section id="formSection">
@@ -172,13 +173,6 @@ body{background:linear-gradient(180deg,#faf8f5,#faf8f5)!important}.card,section{
     </div>
   </section>
 
-  <section>
-    <div class="step"><span class="no">04</span><h2>인기 조합</h2></div>
-    <p class="step-desc">마음에 드는 조합을 누르면 아래 접수 폼에 그대로 반영돼요.</p>
-    <div class="combo-grid" id="comboGrid"></div>
-    <a class="blog-btn" id="comboBlogBtn" href="#" target="_blank" rel="noopener">블로그에서 이 조합 시공사례 보기</a>
-    <a class="blog-btn" href="https://blog.naver.com/zndoor" target="_blank" rel="noopener">실제 시공사례 보러 가기</a>
-  </section>
 </main>
 
 <footer>
@@ -234,14 +228,14 @@ function comboCard(combo,idx,interactive){
   return btn;
 }
 function renderCombos(){
-  var grid=$("comboGrid");grid.innerHTML="";
+  var grid=$("comboGrid");if(!grid)return;grid.innerHTML="";
   COMBOS.forEach(function(c,i){grid.appendChild(comboCard(c,i,true));});
   var g=$("galleryGrid");g.innerHTML="";
   COMBOS.forEach(function(c,i){g.appendChild(comboCard(c,i,false));});
   markSelectedCombo();
 }
 function markSelectedCombo(){
-  var cards=$("comboGrid").children;
+  var g=$("comboGrid");if(!g)return;var cards=g.children;
   for(var i=0;i<cards.length;i++){
     var c=COMBOS[i];
     var on=(c.frame===state.frame&&c.color===state.color&&c.glass===state.glass);
