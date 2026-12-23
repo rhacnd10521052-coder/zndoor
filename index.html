@@ -285,7 +285,7 @@ function renderChips(){
   $("glassSel").textContent="· "+state.glass;
 }
 function renderSpec(){renderFrameDesc();
-  var cb=$("comboBlogBtn");if(cb){cb.href="https://m.blog.naver.com/PostSearchList.naver?blogId=zndoor&SearchText="+encodeURIComponent(state.frame+" "+state.color+" "+state.glass.replace("강화유리","").replace("유리",""));cb.textContent="블로그에서 "+state.frame+" · "+state.color+" 시공사례 보기";}
+  var cb=$("comboBlogBtn");if(cb){var CAT={"원슬라이딩":11,"프렌치도어":15,"3연동중문":8,"프리미엄3연동":24,"스윙도어":19,"블랑도어":25,"ㄱ자중문":21};cb.href="https://m.blog.naver.com/PostList.naver?blogId=zndoor&categoryNo="+(CAT[state.frame]||0);cb.textContent="블로그에서 "+state.frame+" 시공사례 보기";}
   $("specBox").innerHTML="선택한 조합&nbsp; <b>"+state.frame+"</b> · <b>"+state.color+"</b> · <b>"+state.glass+"</b>";
 }
 
