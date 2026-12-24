@@ -166,7 +166,7 @@ body{background:linear-gradient(180deg,#faf8f5,#faf8f5)!important}.card,section{
       <div class="field"><label for="nameInput">이름</label><input type="text" id="nameInput" autocomplete="name" placeholder="홍길동"></div>
       <div class="field"><label for="phoneInput">전화번호</label><input type="tel" id="phoneInput" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
       <div class="field"><label for="memoInput">메모 (선택)</label><textarea id="memoInput" placeholder="궁금한 점을 적어 주세요"></textarea></div>
-      <label class="consent"><input type="checkbox" id="consentInput"><span>완성 사진 제작과 상담을 위해 이름·전화번호·현관 사진을 수집·이용하는 데 동의합니다.</span></label>
+      <label class="consent"><input type="checkbox" id="consentInput"><span>완성 사진 제작과 상담을 위해 이름·전화번호·현관 사진을 수집·이용하는 데 동의합니다. 현관 사진 원본은 완성 사진 제작 후 바로 삭제됩니다.</span></label>
       <button class="submit-btn" id="submitBtn" type="button">합성 시작하기</button>
       <div id="msg"></div>
       <p class="notice">무료 실사 합성은 전화번호당 2회까지예요.<br>직접 문의 <a href="tel:01049449007">010-4944-9007</a></p>
@@ -418,9 +418,7 @@ function drawWatermark(img){
   ctx.font="700 "+titleSize+"px Georgia,'Times New Roman',serif";
   var x=canvas.width*0.96;
   var y=canvas.height*0.60;
-  ctx.fillText("ZNDOOR",x,y);
   ctx.font="400 "+(titleSize*0.52)+"px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-  ctx.fillText("지엔중문",x,y+titleSize*0.72);
   return canvas.toDataURL("image/jpeg",0.92);
 }
 function showResult(resultUrl){
